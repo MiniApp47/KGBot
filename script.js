@@ -886,13 +886,13 @@ document.addEventListener("DOMContentLoaded", function () {
           ],
         },
 
-       /* {
+        {
           id: "extasy",
           name: "extasy 🍬",
           image: "",
           badgeText: "",
           products: [
-            /* {
+             {
               id: "Blue",
               flag: "💎",
               name: "Blue 💙",
@@ -907,7 +907,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 { weight: "5", price: 30.0 },
                 { weight: "10", price: 50.0 },
               ],
-            }, */
+            }, 
             /* {
               id: "Rolex 280mg",
               flag: "💎",
@@ -923,9 +923,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 { weight: "5", price: 30.0 },
                 { weight: "10", price: 50.0 },
               ],
-            }, 
+            }, */
           ],
-        },*/
+        },
         {
           id: "ketamine",
           name: "ketamine 🔥",
