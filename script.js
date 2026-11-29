@@ -100,7 +100,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
       products: [
 
-        {
+      /*   {
           id: "BISCOTTI 🍪",
           flag: "🇺🇸",
           name: "BISCOTTI 🍪",
@@ -296,7 +296,7 @@ document.addEventListener("DOMContentLoaded", function () {
             },
           ],
         },
-       
+        */
       
       ],
     },
