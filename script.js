@@ -6,6 +6,62 @@ document.addEventListener("DOMContentLoaded", function () {
   tg.setHeaderColor("#2c2c2e");
   tg.setBackgroundColor("#1c1c1d");
 
+  // === Vérification visuelle à chaque nouvelle ouverture de la mini-app ===
+  // Ce contrôle de rotation est côté client et ne remplace pas une sécurité serveur.
+  const captchaRoot = document.getElementById('og-captcha');
+  const captchaArrow = document.getElementById('og-captcha-arrow');
+  const captchaSlider = document.getElementById('og-captcha-slider');
+  const captchaButton = document.getElementById('og-captcha-verify');
+  const captchaStatus = document.getElementById('og-captcha-status');
+
+  if (captchaRoot && captchaArrow && captchaSlider && captchaButton && captchaStatus) {
+    const startingAngles = [42, 69, 97, 122, 154, 193, 224, 257, 288, 322];
+    let angle = 0;
+    let mistakes = 0;
+    let lockedUntil = 0;
+
+    const resetRotation = () => {
+      angle = startingAngles[Math.floor(Math.random() * startingAngles.length)];
+      captchaSlider.value = '0';
+      captchaArrow.style.transform = `rotate(${angle}deg)`;
+    };
+
+    captchaSlider.addEventListener('input', () => {
+      captchaArrow.style.transform = `rotate(${angle + Number(captchaSlider.value)}deg)`;
+      captchaStatus.textContent = '';
+    });
+
+    captchaButton.addEventListener('click', () => {
+      const remaining = lockedUntil - Date.now();
+      if (remaining > 0) {
+        captchaStatus.textContent = `⏳ Attends ${Math.ceil(remaining / 1000)} secondes.`;
+        return;
+      }
+      const normalized = ((angle + Number(captchaSlider.value)) % 360 + 360) % 360;
+      const difference = Math.min(normalized, 360 - normalized);
+      if (difference <= 10) {
+        captchaStatus.textContent = '✅ Vérification réussie !';
+        captchaStatus.classList.add('success');
+        captchaButton.disabled = true;
+        captchaRoot.classList.add('og-captcha-passed');
+        setTimeout(() => captchaRoot.remove(), 350);
+        return;
+      }
+      mistakes += 1;
+      captchaStatus.classList.remove('success');
+      if (mistakes >= 3) {
+        mistakes = 0;
+        lockedUntil = Date.now() + 30000;
+        captchaStatus.textContent = '⏳ Trois erreurs, réessaie dans 30 secondes.';
+      } else {
+        captchaStatus.textContent = '❌ La flèche n’est pas encore droite.';
+      }
+      resetRotation();
+    });
+    resetRotation();
+  }
+
+
   const progressBar = document.getElementById("myBar");
   const loader = document.getElementById("page-loader");
 
@@ -35,32 +91,32 @@ document.addEventListener("DOMContentLoaded", function () {
   const contactLinks = [
     {
       name: "WHATSAPP 📞",
-      url: "https://wa.me/33759412821",
+      url: "https://wa.me/33745907270",
       id: "whatsapp",
       className: "whatsapp", // Il faudra peut-être ajouter ce CSS (Jaune)
       text: "WHATSAPP 📞",
     },
     {
-      name: "TÉLÉGRAM 💙",
-      url: "https://t.me/kings75",
+      name: "CANAL TÉLÉGRAM 💙",
+      url: "https://t.me/+qHFh_JeCp405MTc0",
       id: "telegram-main",
       className: "telegram", // Garde le style Bleu Telegram
-      text: "TÉLÉGRAM 💙",
+      text: "CANAL TÉLÉGRAM 💙",
     },
-    /*  {
-            name: 'POTATO / MENU 🥔',
-            url: 'https://dympt.org/legacyog75',
-            id: 'potato-main',
-            className: 'potato', // Garde le style Marron/Doré Potato
-            text: "CANAL POTATO 🥔"
-        },
-        {
-            name: 'INSTAGRAM 📸',
-            url: 'https://www.instagram.com/og_legacy75?igsh=bG5nc3duNWRxd3Ey&utm_source=qr',
-            id: 'instagram',
-            className: 'instagram', // Style dégradé Insta
-            text: "INSTAGRAM 📸"
-        } */
+    {
+      name: "POTATO / MENU 🥔",
+      url: "https://dympt.org/legacyog75",
+      id: "potato-main",
+      className: "potato", // Garde le style Marron/Doré Potato
+      text: "CANAL POTATO 🥔",
+    },
+    {
+      name: "INSTAGRAM 📸",
+      url: "https://www.instagram.com/og_legacy75?igsh=bG5nc3duNWRxd3Ey&utm_source=qr",
+      id: "instagram",
+      className: "instagram", // Style dégradé Insta
+      text: "INSTAGRAM 📸",
+    },
   ];
 
   // --- DONNÉES DE L'APPLICATION (PISTACHIOBOT) ---
@@ -76,10 +132,11 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategHo.png", // Ton image de catégorie Weed
 
       products: [
+  
         {
-          id: "🧠🍀AMNESIA HAZE 🍀🧠",
+          id: "🧠🍀AMNESIA CORE CUT 🍀🧠",
           flag: "🇳🇱",
-          name: "🧠🍀 AMNESIA HAZE 🍀🧠",
+          name: "🧠🍀 AMNESIA CORE CUT 🍀🧠",
           farm: "🌾 No Farm 🌾",
           promoEligible: true,
           type: "Weed",
@@ -99,8 +156,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategJauneUsa.png", // Ton image de catégorie Weed
 
       products: [
-
-      /*   {
+       /*  {
           id: "BISCOTTI 🍪",
           flag: "🇺🇸",
           name: "BISCOTTI 🍪",
@@ -295,9 +351,8 @@ document.addEventListener("DOMContentLoaded", function () {
               price: 350.0,
             },
           ],
-        },
-        */
-      
+        }, */
+       
       ],
     },
     {
@@ -308,7 +363,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategDouble.png", // Ton image de catégorie Weed
 
       products: [
-             {
+        {
   id: 'Pineaple',
   flag: '🇲🇦',
   name: 'Pineaple 🍍🌴',
@@ -343,8 +398,8 @@ document.addEventListener("DOMContentLoaded", function () {
     { weight: '25G', price: 250.00 },
     { weight: '50G', price: 450.00 },
   ]
-},    
-         {
+},      
+          {
           id: "La Bomba x Spriter 💣",
           flag: "🇺🇸",
           name: "La Bomba x Spriter 💣",
@@ -362,7 +417,6 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "50G", price: 450.0 },
           ],
         },
-
         {
   id: 'Olive Double Static 🫒',
   flag: '🇲🇦',
@@ -499,7 +553,6 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "10G", price: 140.0 },
           ],
         },
-      
       ],
     },
     // ============================================================
@@ -513,7 +566,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategWeed.png", // Ton image de catégorie Weed
 
       products: [
-          {
+            {
           id: "GrandiFlora🇺🇸",
           flag: "🇺🇸",
           name: "GrandiFlora 🌸👑🇺🇸",
@@ -608,7 +661,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         { weight: '100G', price: 850.00 },
                     ],
         },
-        /* {
+       /*  {
                     id: 'Bhb',
                     flag: '🇺🇸',
                     name: 'Bhb 🎃',
@@ -642,8 +695,10 @@ document.addEventListener("DOMContentLoaded", function () {
                         { weight: '50g', price: 350.00 },
                     ]
                 },  */
+
       ],
     },
+
     {
       id: "FROZEN",
       name: "FROZEN 🇲🇦🍯",
@@ -652,7 +707,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategFrozen.png", // Ton image de catégorie Weed
 
       products: [
-            {
+         {
           id: "Dulce De Uva",
           flag: "🇲🇦",
           name: "Dulce De Uva 🇲🇦🍇",
@@ -703,7 +758,7 @@ document.addEventListener("DOMContentLoaded", function () {
               { weight: '25G', price: 250.00 },
                   ],
         },
-          {
+         {
           id: "Mandarina",
           flag: "🇺🇸",
           name: "Mandarina 🍊",
@@ -720,7 +775,7 @@ document.addEventListener("DOMContentLoaded", function () {
               { weight: '25G', price: 250.00 },
                   ],
         },
-         {
+          {
           id: "Frosty",
           flag: "🇺🇸",
           name: "Frosty ❄️",
@@ -747,7 +802,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "Categ3X.png", // Ton image de catégorie Weed
 
       products: [
-        {
+         {
           id: "Peach Oz ⭐",
           flag: "🇲🇦",
           name: "Peach Oz ⭐",
@@ -785,6 +840,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "100G", price: 400.0 },
           ],
         },
+       
       ],
     },
     {
@@ -795,13 +851,31 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategHash.png", // Ton image de catégorie Weed
 
       products: [
-          {
+         {
+          id: "DBZ ",
+          flag: "🇲🇦",
+          name: "DBZ ⛩️",
+          farm: "🌾 No Farm 🌾",
+          promoEligible: true,
+          type: "Hash",
+          image: "ProductDB.png",
+          video: "VideoDB.mp4",
+          description:
+            " ⛩️ DBZ — HASH PREMIUM ⛩️\n\nUne sélection Hash à l'identité puissante, résineuse et aromatique. DBZ se distingue par un profil gassy et terreux, avec des nuances végétales et une texture soignée. Une signature expressive pour les amateurs de profils plus lourds et caractériels. 🇲🇦✨\n\n👃 Profil aromatique :\n⛩️ Notes gassy et résineuses\n🌿 Fond végétal et terreux\n🔥 Nuances épicées intenses\n❄️ Fraîcheur aromatique marquée\n🍋 Petite touche citronnée\n\n🌈 Signature aromatique :\nUn profil imaginé autour d’une ouverture gassy et résineuse, suivie de notes terreuses et végétales. Des nuances plus fraîches et légèrement citronnées viennent compléter l’ensemble, pour une identité à la fois puissante et expressive. ⛩️🔥\n\n✨ Texture & présentation :\n💎 Sélection Hash premium\n🤲 Texture propre et agréable à travailler\n🌈 Arômes bien conservés\n☁️ Dégustation dense et savoureuse\n🔥 Profil gassy, frais et premium\n\n🏆 Le verdict :\nUn Hash puissant et expressif, qui associe gassy, terreux et résineux dans une identité aromatique très marquée. ⛩️🔥",
+          tarifs: [
+            { weight: "10g", price: 50.0 },
+            { weight: "25g", price: 130.0 },
+            { weight: "50g", price: 220.0 },
+            { weight: "100g", price: 350.0 },
+          ],
+        },
+         {
           id: "Jaune Mousseux 🌰",
           flag: "🇲🇦",
           name: "Jaune Mousseux 🌰",
           farm: "🌾 No Farm 🌾",
           promoEligible: true,
-          type: "Weed",
+          type: "Hash",
           image: "ProductJM.png",
           video: "VideoJM.mp4",
           description:
@@ -813,620 +887,9 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "100g", price: 310.0 },
           ],
         },
-      ],
-    },
-
-    {
-      id: "EXTRA",
-      name: "EXTRA 🔞",
-      type: "EXTRA",
-      quality: "EXTRA 🔞",
-      image: "CategExtra.png",
-
-      // 👇 Sous-catégories de EXTRA
-      farms: [
-        {
-          id: "COKE",
-          name: "COKE 🥚",
-          image: "",
-          badgeText: "",
-          products: [
-            {
-              id: "Pink Scales 🪸",
-              flag: "🇱🇧",
-              name: "Pink Scales 🪸",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              type: "Weed",
-              image: "ProductPink.png",
-              video: "VideoPink.mp4",
-              description: "100% de pureter ",
-              tarifs: [
-                { weight: "1g", price: 80.0 },
-                { weight: "2g", price: 140.0 },
-                { weight: "5g", price: 320.0 },
-                { weight: "10g", price: 600.0 },
-              ],
-            },
-            {
-              id: "La Colombienne",
-              flag: "🇨🇴",
-              name: "La Colombienne 🇨🇴",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              /* clickable: false, */
-              type: "Weed",
-              image: "Product777.png",
-              video: "Video777.mp4",
-              description: "94% de pureter ",
-              tarifs: [
-                { weight: "1g", price: 60.0 },
-                { weight: "2g", price: 100.0 },
-                { weight: "5g", price: 200.0 },
-                { weight: "10g", price: 370.0 },
-              ],
-            },
-            {
-              id: "Fish Scales 🐟",
-              flag: "🇱🇧",
-              name: "Fish Scales 🐟",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              type: "Weed",
-              image: "ProductFish.png",
-              video: "VideoFish.mp4",
-              description: "100% de pureter ",
-              tarifs: [
-                { weight: "1g", price: 70.0 },
-                { weight: "2g", price: 130.0 },
-                { weight: "5g", price: 300.0 },
-                { weight: "10g", price: 550.0 },
-              ],
-            },
-            /* {
-              id: "Fish Scales 🐟",
-              flag: "🇱🇧",
-              name: "Fish Scales 🐟",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              type: "Weed",
-              image: "ProductFish.png",
-              video: "VideoFish.mp4",
-              description: "100% de pureter ",
-              tarifs: [
-                { weight: "1g", price: 70.0 },
-                { weight: "2g", price: 130.0 },
-                { weight: "5g", price: 300.0 },
-                { weight: "10g", price: 550.0 },
-              ],
-            },
-            {
-              id: "Pink Scales 🪸",
-              flag: "🇱🇧",
-              name: "Pink Scales 🪸",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              type: "Weed",
-              image: "ProductPink.png",
-              video: "VideoPink.mp4",
-              description: "100% de pureter ",
-              tarifs: [
-                { weight: "1g", price: 80.0 },
-                { weight: "2g", price: 140.0 },
-                { weight: "5g", price: 320.0 },
-                { weight: "10g", price: 600.0 },
-              ],
-            }, */
-          ],
-        },
-
-        {
-          id: "extasy",
-          name: "extasy 🍬",
-          image: "",
-          badgeText: "",
-          products: [
-             {
-              id: "Blue",
-              flag: "💎",
-              name: "Blue 💙",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              type: "Weed",
-              image: "ProductBL.png",
-              video: "VideoBL.mp4",
-              description: "",
-              tarifs: [
-                { weight: "1", price: 10.0 },
-                { weight: "5", price: 30.0 },
-                { weight: "10", price: 50.0 },
-              ],
-            }, 
-            /* {
-              id: "Rolex 280mg",
-              flag: "💎",
-              name: "Rolex 280mg ",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              type: "Weed",
-              image: "ProductRolex.jpg",
-              //video: "VideoPink.mp4",
-              description: "",
-              tarifs: [
-                { weight: "1", price: 10.0 },
-                { weight: "5", price: 30.0 },
-                { weight: "10", price: 50.0 },
-              ],
-            }, */
-          ],
-        },
-        {
-          id: "ketamine",
-          name: "ketamine 🔥",
-          image: "",
-          badgeText: "",
-          products: [
-            {
-              id: "Needles 💠",
-              flag: "💎",
-              name: "Needles 💠",
-              farm: "🌾 No Farm 🌾",
-              promoEligible: true,
-              type: "Weed",
-              image: "ProductNeed.jpg",
-              video: "VideoNedd.mp4",
-              description: "",
-              tarifs: [
-                { weight: "1g", price: 20.0 },
-                { weight: "2g", price: 30.0 },
-                { weight: "5g", price: 50.0 },
-                { weight: "10g", price: 90.0 },
-              ],
-            },
-          ],
-        },
-      ],
-    },
-
-    /*      // ============================================================
-        // CATEGORIE 2 : HASH 🍫
-        // ============================================================
-        {
-            id: 'HASH',
-            name: '🍫 HASH',
-            type: 'Hash',
-            quality: '🍫 Hashish',
-            image: 'CategExctra.png',
-
-            farms: [
-                // 1. JAUNE CRÉMEUX 🍯
-                {
-                    id: 'JAUNE_CREMEUX',
-                    name: 'JAUNE CRÉMEUX 🍯',
-                    image: '',
-                    badgeText: 'Classique',
-                    products: [
-                        {
-                            id: 'Og',
-                            flag: '🇪🇸',
-                            name: '🧽 OG KUSH & BUBAA KUSH 🧽',
-                            farm: '🌾 No Farm 🌾',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductOg.jpg',
-                            video: 'VideoOg.mov',
-                            description: '🧽Jaune mousseux top crème 🧽⬇️ \n\n - Jaune crémeux comme on aime avec bonne défonce  🚬 \n -super odeur de bonne plante 🌱',
-                            tarifs: [
-                                { weight: '10g', price: 40.00 },
-                                { weight: '25g', price: 100.00 },
-                                { weight: '50g', price: 160.00 },
-                                { weight: '100g', price: 280.00 },
-                            ]
-                        }
-                    ]
-                },
-
-                // 2. CALI MOUSSE 🧬 (Nouvelle entrée distincte)
-                {
-                    id: 'CALI_MOUSSE_BTN',
-                    name: 'CALI MOUSSE 🧬',
-                    image: '', // Mets l'image qui correspond au Cali Mousse
-                    badgeText: 'Filtré',
-                    products: [
-                  
-                    ]
-                },
-
-                // 3. DRY SIFT HASH ⚡️ 
-                {
-                    id: 'DRY_SIFT',
-                    name: 'DRY SIFT HASH ⚡️',
-                    image: '',
-                    badgeText: '90u',
-                    products: [
-                        {
-                            id: 'feat',
-                            flag: '🇲🇦',
-                            name: 'Barbara punch 90u⚡️',
-                            farm: 'Goat Farmers 🐐🍀',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductFeat.png',
-                            video: 'VideoFeat.mov',
-                            description: 'Réel collaborations avec La farmz Goat farmers \n ( single source marocain de grande qualité )',
-                            tarifs: [
-                                { weight: '10g', price: 60.00 },
-                                { weight: '25g', price: 150.00 },
-                                { weight: '50g', price: 250.00 },
-                                { weight: '100g', price: 430.00 },
-                            ]
-                        }
-                       
-                    ]
-                },
-
-                // 4. 120U PREMIUM (Avec les options de goût qu'on a ajoutées)
-                {
-                    id: '120U_PREMIUM',
-                    name: '120U PREMIUM 🛖',
-                    image: '',
-                    badgeText: 'Top Qualité',
-                    products: [
-                        {
-                            id: '120u',
-                            flag: '🇲🇦',
-                            name: '🛖 120u Premium 2026',
-                            farm: 'DHF FARMZ ✨',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductPapaya.png',
-                            images: [
-                                'ProductGrandDaddy.jpg',
-                                'ProductPapaya.jpg',
-                            ],
-                            video: 'VideoPapaya.mov',
-                            description: 'La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
-
-                            // 👇 NOUVELLE STRUCTURE
-                            variantTitle: 'Choisis ton goût 🥣 :',
-                            jars: [
-                                { name: 'PAPAYA BOMB', emoji: '🥤🧨', colorClass: 'style-red' },
-                                { name: 'LA GRANDADDY', emoji: '☔️☔️', colorClass: 'style-purple' }
-                            ],
-
-                            tarifs: [
-                                { weight: '10g', price: 70.00 },
-                                { weight: '25g', price: 170.00 },
-                                { weight: '50g', price: 230.00 },
-                                { weight: '100g', price: 450.00 },
-                            ]
-                        },
-                        {
-                            id: 'PURPLE',
-                            flag: '🇲🇦',
-                            name: 'PURPLE CREAM',
-                            farm: 'DHF FARMZ ✨',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductCream.png',
-                            video: 'VideoCream.mov',
-                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
-                            tarifs: [
-                                { weight: '10g', price: 70.00 },
-                                { weight: '25g', price: 170.00 },
-                                { weight: '50g', price: 230.00 },
-                                { weight: '100g', price: 450.00 },
-                            ]
-                        },
-                        {
-                            id: 'BLUE ZUSHI',
-                            flag: '🇲🇦',
-                            name: 'BLUE ZUSHI',
-                            farm: 'DHF FARMZ ✨',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductBlueZ.png',
-                            video: 'VideoBlueZ.mov',
-                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
-                            tarifs: [
-                                { weight: '10g', price: 70.00 },
-                                { weight: '25g', price: 170.00 },
-                                { weight: '50g', price: 230.00 },
-                                { weight: '100g', price: 450.00 },
-                            ]
-                        },
-                        {
-                            id: 'CANDY GANE',
-                            flag: '🇲🇦',
-                            name: 'CANDY GANE',
-                            farm: 'DHF FARMZ ✨',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductGane.png',
-                            video: 'VideoGane.mov',
-                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
-                            tarifs: [
-                                { weight: '10g', price: 70.00 },
-                                { weight: '25g', price: 170.00 },
-                                { weight: '50g', price: 230.00 },
-                                { weight: '100g', price: 450.00 },
-                            ]
-                        },
-                        {
-                            id: 'HEAD BANGER',
-                            flag: '🇲🇦',
-                            name: 'HEAD BANGER',
-                            farm: 'DHF FARMZ ✨',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductHead.png',
-                            video: 'VideoHead.mov',
-                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
-                            tarifs: [
-                                { weight: '10g', price: 70.00 },
-                                { weight: '25g', price: 170.00 },
-                                { weight: '50g', price: 230.00 },
-                                { weight: '100g', price: 450.00 },
-                            ]
-                        },
-                        {
-                            id: 'UNICORNZ ÉLITE',
-                            flag: '🇲🇦',
-                            name: 'UNICORNZ ÉLITE',
-                            farm: 'DHF FARMZ ✨',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductUni.png',
-                            video: 'VideoUni.mov',
-                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
-                            tarifs: [
-                                { weight: '10g', price: 70.00 },
-                                { weight: '25g', price: 170.00 },
-                                { weight: '50g', price: 230.00 },
-                                { weight: '100g', price: 450.00 },
-                            ]
-                        },
-                    ]
-                },
-
-                // 5. FROZEN PREMIUM ❄️
-                {
-                    id: 'FROZEN',
-                    name: 'FROZEN PREMIUM ❄️',
-                    image: '',
-                    badgeText: 'Terps',
-                    products: [
-                        {
-                            id: 'Buchettes',
-                            flag: '🇲🇦',
-                            name: 'Buchettes 🪵',
-                            farm: 'Singe Source ♻️',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductBuchettes.jpg',
-                            videos: [
-                                'VideoBuch.mov', // Ta 1ère vidéo
-                                'VideoBuch2.mov'  // Ta 2ème vidéo
-                            ],
-                            description: '🎄❄️ Exclu Uniquement chez nous Noël chez PISTACHIO420 🌿🔥\n\n ~ Extraction haut de gamme, arômes ultra frais✨ \n ~ texture propre et qualité premium 🥇 \n\n 🎄😮‍💨 Cette année, la bûche de Noël se déguste aussi en version Fresh Frozen ❄️🔥',
-
-                            // 👇 NOUVELLE STRUCTURE
-                            variantTitle: 'Saveurs Frozen ❄️ :', 
-                            jars: [
-                                { name: 'RS11', emoji: '💨💨', colorClass: 'style-purple' },
-                                { name: 'I.C.C', emoji: '🍦🍦', colorClass: 'style-brown' },
-                            ],
-
-                            tarifs: [
-                                { weight: '🪵x1', price: 130.00 },               
-                                { weight: '🪵x2', price: 250.00 },
-                                { weight: '🪵x4', price: 420.00 },
-
-
-                            ]
-                        },
-                        {
-                            id: 'Frozensift',
-                            flag: '🇲🇦',
-                            name: '🫒 Frozen sift ⚡️🏆',
-                            farm: '🌾 No Farm 🌾',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductSift.jpg',
-                            videos: [
-                                'VideoSift.mov', // Ta 1ère vidéo
-                                'VideoSift2.mov'  // Ta 2ème vidéo
-                            ],
-                            description: '🏠 No FARMZ incroyable 🏆   \n Vous les connaissait déjà produit plus que satisfaisant 🥇\n  Sec pétante 🫡\n Défonce super présente ces pour les gros pec 🤓\n 130 chez nous 😋😋\n On me chuchote que sa les vend 170 en I.D.F 🤭🤭',
-
-                            // 👇 NOUVELLE STRUCTURE
-                            variantTitle: 'Saveurs Frozen ❄️ :',
-                            jars: [
-                                { name: 'POISON', emoji: '💀', colorClass: 'style-purple' },
-                                { name: 'ORANGE GROW', emoji: '🍊', colorClass: 'style-orange' },
-                                { name: 'OREOZ', emoji: '🍩', colorClass: 'style-brown' },
-                                { name: 'PANNACOTA', emoji: '🍮', colorClass: 'style-red' },
-
-                            ],
-
-                            tarifs: [
-                                { weight: '🫒x1', price: 130.00 },               
-                                { weight: '🫒x3', price: 350.00 },
-                                { weight: '🫒x5', price: 500.00 },
-                            ]
-                        },
-                        
-                        {
-                            id: 'FrozenSource',
-                            flag: '⚡️',
-                            name: '🇲🇦Frozen Sift Hash ⚡️🌬️',
-                            farm: 'LA SOURCE 🥇',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductSource.png',
-                               images: [
-                                'ProductSource.png',
-                                'ProductSource2.jpg',
-                            ],
-                            videos: [
-                                'VideoSource.mov', // Ta 1ère vidéo
-                                'VideoSource2.mov'  // Ta 2ème vidéo
-                            ],
-                            description: '~ Saison 2026 🪐 \n La source 🏠 Nous à sortie un ❄️ magnifique 🔥 \n Le goût l’odeur tout et la 🏆 \n Juste les vidéo donne envie 😋',
-
-                            // 👇 NOUVELLE STRUCTURE
-                            variantTitle: 'Choisis ton goût 🥣 :',
-                            jars: [
-                                { name: 'Pink passion', emoji: '👛❤️‍🔥', colorClass: 'style-passion' },
-                                { name: 'Water melon ', emoji: '🍈 💦', colorClass: 'style-melon' }
-                            ],
-
-                            tarifs: [
-                                { weight: '10g', price: 130.00 },
-                                { weight: '25g', price: 250.00 },
-                                { weight: '50g', price: 370.00 },
-                            ]
-                        }
-                    ]
-                },
-
-                // 6. STATIC MOROCCO 🇲🇦
-                {
-                    id: 'STATIC_MOROCCO',
-                    name: 'STATIC MOROCCO 🇲🇦',
-                    image: '', // Mets une image de Static
-                    badgeText: 'Saison 2026',
-                    products: [
-                        {
-                            id: 'Tepo / Gelato',
-                            flag: '🇲🇦',
-                            name: 'Tepo / Gelato 🦅',
-                            farm: '🏠 STATIC NO FARMZ',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductTepo.jpg',
-                            video: 'VideoTepo.mov',
-                            description: '180/90u 🍁',
-                            tarifs: [
-                                { weight: '5g', price: 70.00 },
-                                { weight: '10g', price: 130.00 },
-                            ]
-                        },
-                        {
-                            id: 'Black',
-                            flag: '🇲🇦',
-                            name: 'Black Cherry 🍒',
-                            farm: '🏠 STATIC NO FARMZ',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductBlack.jpg',
-                            video: 'VideoBlack.mov',
-                            description: 'Un static marocain haut de gamme, travaillé avec soin, qui se distingue immédiatement par son profil aromatique intense et profond.🥇⚡️ 🏆 \n Un static marocain de très haut niveau, axé sur une intensité aromatique rare, avec un profil Black Cherry sombre, sucré et profond. Idéal pour ceux qui privilégient l’odeur, le goût et la finesse du filtrage. 🔱',
-                            tarifs: [
-                                { weight: '5g', price: 80.00 },
-                                { weight: '10g', price: 150.00 },
-                                { weight: '20g', price: 250.00 },
-                            ]
-                        },
-                        {
-                            id: '220u',
-                            flag: '🇲🇦',
-                            name: 'K.G.F STATIC 🏆🥇',
-                            farm: 'KILO GRAMMES FARMERZ ⚡️',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductKgf.png',
-                          
-                            video: 'VideoKgf.mov',
-                            description: 'K.G.F STATIC 🏆🥇 \n Un produit d’exception de la maison KGF 🏆 \n uJamais déçu 🥇 \n Goût plus fumette douce mes en même temp forte 💪\n Une odeur qui se dégage quand tu allume le joint wahouu 🔱🔱🔥 🏠🔥\n\n 190/220u ( Réal no fake )🔥',
-
-                            // 👇 NOUVELLE STRUCTURE
-                            variantTitle: 'Choisis ton goût 🥣 :',
-                            jars: [
-                                { name: 'CHEERY CAKE X ORANGE PUNCH', emoji: '🍒🍊', colorClass: 'style-red' },
-                                { name: 'LAMPONI', emoji: '✅', colorClass: 'style-brown' }
-                            ],
-
-                            tarifs: [
-                                { weight: '5g', price: 90.00 },
-                                { weight: '10g', price: 160.00 },
-                      
-                            ]
-                        }
-                    ]
-                },
-
-                // 7. STATIC USA 🇺🇸
-                {
-                    id: 'STATIC_USA',
-                    name: 'STATIC USA 🇺🇸',
-                    image: '',
-                    badgeText: 'Exclusif',
-                    products: [
-                        {
-                            id: 'StaticUSA',
-                            flag: '🇺🇸',
-                            name: '🗽 Kevin breats 🇺🇸',
-                            farm: 'BLOOD&PRESS 🔱',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductKevin.png',
-                            video: 'VideoKevin.mov',
-                            description: '~Un hybride premium combinant la gourmandise crémeuse Forbidden et les notes sucrée de son fruit. 🍇   \n ~ En bouche ou à l’odeur on sent que sa était travailler avec amour 😍 🇺🇸\n ~Arômes sucrés, texture résineuse et pétante après mutation légère🌬️💨 et profil terpène riche🔥🧨 \n ~Déjà connue des habituer 🥇🏅🎖️',
-                            tarifs: [
-                                { weight: '1g', price: 40.00 },
-                                { weight: '3g', price: 100.00 },
-                                { weight: '10g', price: 320.00 },
-
-                            ]
-                        },
-                        {
-                            id: 'HASHIVAStaticUSA',
-                            flag: '🇺🇸',
-                            name: '🇺🇸💎 CANDY BEZELS 💎🇺🇸',
-                            farm: 'HASHIVA STATIC 💙',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductBezels.jpg',
-                            video: 'VideoBezels.mov',
-                            description: '💎 HASHIVA STATIC USA 💎 \n Straight from USA 🇺🇸, ce static sift d’élite affiche une robe dorée brillante ✨🍯, résultat d’un tri ultra-clean et d’un savoir-faire top-shelf 🧬.\n\n Profil terpènique candy luxury 🍬🍭 : \n 🍓 fruits sucrés \n 🍬 bonbon haut de gamme \n ⛽ touche gazzy crémeuse signature US',
-                            tarifs: [
-                                { weight: '2g', price: 80.00 },
-                                { weight: '5g', price: 180.00 },
-                                { weight: '10g', price: 330.00 },
-
-                            ]
-                        },
-                    ]
-                },
-                // 8. EXCTRACTION 🇺🇸
-                {
-                    id: 'ExctraUsa',
-                    name: 'EXCTRACTION 🇺🇸',
-                    image: '',
-                    badgeText: 'Piatella',
-                    products: [
-                        {
-                            id: 'LEMON TREEZ',
-                            flag: '🇺🇸',
-                            name: '🍋 LEMON TREEZ 🌲',
-                            farm: 'PIATELLA ALBINOS 🧉',
-                            promoEligible: true,
-                            type: 'Hash',
-                            image: 'ProductKevin.png',
-                            video: 'VideoKevin.mov',
-                            description: '159/73u 🎖️',
-                            tarifs: [
-                                { weight: '1g', price: 50.00 },
-                                { weight: '5g', price: 220.00 },
-                                { weight: '10g', price: 380.00 },
-
-                            ]
-                        }
-                    ]
-                }
-            ]
-        },
+      ]
+    }
+  /*
         // ============================================================
     // CATEGORIE 3 : PACKS DE NOEL 🎄
     // ============================================================
@@ -1672,21 +1135,21 @@ document.addEventListener("DOMContentLoaded", function () {
       backButton.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg> ${category.name}`;
       backButton.style.cssText = `
             border: none;
-            color: rgb(201 156 66);
-    padding: 40px;
-    font-weight: 700;
-    cursor: pointer;
-    gap: 10px;
-    box-sizing: border-box;
-    margin-top: 3vh;
-    font-family: Copperplate;
-    height: 7vh;
-    font-size: 1.8vh;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
+            color: #f16101;
+            padding: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            gap: 10px;
+            box-sizing: border-box;
+            margin-top: 3vh;
+            font-family: Copperplate;
+            height: 7vh;
+            font-size: 1.8vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(194deg, rgb(100 35 33), #0000004f);
             border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
@@ -1713,21 +1176,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
       backButton.style.cssText = `
             border: none;
-           color: rgb(201 156 66);
-    padding: 40px;
-    font-weight: 700;
-    cursor: pointer;
-    gap: 10px;
-    box-sizing: border-box;
-    margin-top: 3vh;
-    font-family: Copperplate;
-    height: 7vh;
-    font-size: 1.8vh;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
+            color: #f16101;
+            padding: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            gap: 10px;
+            box-sizing: border-box;
+            margin-top: 3vh;
+            font-family: Copperplate;
+            height: 7vh;
+            font-size: 1.8vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(194deg, rgb(100 35 33), #0000004f);
             border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
@@ -1758,21 +1221,21 @@ document.addEventListener("DOMContentLoaded", function () {
               ><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>  ${farm.name}`;
       backButton.style.cssText = `
             border: none;
-           color: rgb(201 156 66);
-    padding: 40px;
-    font-weight: 700;
-    cursor: pointer;
-    gap: 10px;
-    box-sizing: border-box;
-    margin-top: 3vh;
-    font-family: Copperplate;
-    height: 7vh;
-    font-size: 1.8vh;
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
+            color: white;
+            padding: 40px;
+            font-weight: 700;
+            cursor: pointer;
+            gap: 10px;
+            box-sizing: border-box;
+            margin-top: 3vh;
+            font-family: Copperplate;
+            height: 7vh;
+            font-size: 1.8vh;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(182deg, #480092, transparent);
                         border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
@@ -2191,65 +1654,49 @@ document.addEventListener("DOMContentLoaded", function () {
 
     showPage("page-product");
 
-    // Réattache les événements pour les variantes + stocke la strain choisie sur les boutons panier
+    // Réattache les événements (pour les variantes de couleurs)
     if (product.jars && product.jars.length > 0) {
-      const variantBtns = detailsContainer.querySelectorAll(".variant-btn");
-      const cartBtns = detailsContainer.querySelectorAll(".add-to-cart-btn");
-
-      const variantClasses = [
-        "style-purple",
-        "style-red",
-        "style-green",
-        "style-yellow",
-        "style-orange",
-        "style-brown",
-        "style-passion",
-        "style-melon",
-        "style-gold",
-        "style-cherry",
-        "style-glue",
-        "style-blue",
-        "style-pink",
-        "style-indigo",
-        "style-silver",
-        "style-white",
-        "style-grape",
-        "style-fanta",
-        "style-dark",
-      ];
-
-      const updateCartButtonsVariant = (activeBtn) => {
-        const selectedVariant = activeBtn ? activeBtn.dataset.name : "";
-        const colorClass = activeBtn ? activeBtn.dataset.colorClass : "";
-
-        cartBtns.forEach((cartBtn) => {
-          // 👇 IMPORTANT : on garde la strain choisie directement sur le bouton Ajouter
-          cartBtn.dataset.variant = selectedVariant;
-
-          cartBtn.classList.remove(...variantClasses);
-          if (colorClass) cartBtn.classList.add(colorClass);
+      const variantBtns = document.querySelectorAll(".variant-btn");
+      const cartBtns = document.querySelectorAll(".add-to-cart-btn");
+      const updateCartButtonsColor = (colorClass) => {
+        cartBtns.forEach((btn) => {
+          btn.classList.remove(
+            "style-purple",
+            "style-red",
+            "style-green",
+            "style-yellow",
+            "style-orange",
+            "style-brown",
+            "style-passion",
+            "style-melon",
+            "style-gold",
+            "style-cherry",
+            "style-glue",
+            "style-blue",
+            "style-pink",
+            "style-indigo",
+            "style-silver",
+            "style-white",
+            "style-grape",
+            "style-fanta",
+            "style-dark",
+          );
+          if (colorClass) btn.classList.add(colorClass);
         });
       };
-
-      // Variante par défaut = première saveur
-      updateCartButtonsVariant(variantBtns[0]);
-
+      updateCartButtonsColor(product.jars[0].colorClass);
       variantBtns.forEach((btn) => {
         btn.addEventListener("click", function () {
           variantBtns.forEach((b) => {
             b.classList.remove("active");
-            if (b.dataset.colorClass) b.classList.remove(b.dataset.colorClass);
+            const color = b.dataset.colorClass;
+            b.classList.remove(color);
           });
-
           this.classList.add("active");
-          if (this.dataset.colorClass)
-            this.classList.add(this.dataset.colorClass);
-
-          updateCartButtonsVariant(this);
-
-          if (window.Telegram.WebApp.HapticFeedback) {
+          this.classList.add(this.dataset.colorClass);
+          updateCartButtonsColor(this.dataset.colorClass);
+          if (window.Telegram.WebApp.HapticFeedback)
             window.Telegram.WebApp.HapticFeedback.selectionChanged();
-          }
         });
       });
     }
@@ -2272,7 +1719,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ""}
                 
                 <div class="item-details">
-                    <div class="name" style="white-space: pre-line;">${item.name}</div>
+                    <div class="name">${item.name}</div>
                     <div class="gram" >${item.weight} - ${item.unitPrice.toFixed(2)}€</div>
                     <div class="price">${item.totalPrice.toFixed(2)}€</div>
                 </div>
@@ -2600,28 +2047,20 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Boucle sur les articles
     cart.forEach((item, index) => {
-      const product = getProductById(item.productId);
+      // On nettoie le nom (enlève les sauts de ligne techniques si variante)
+      // On met en majuscules pour faire comme sur ta capture
+      let cleanName = item.name.replace(/\n/g, " ").toUpperCase();
 
-      // On reprend le vrai nom du produit, sans la variante collée dedans
-      const cleanName = product
-        ? product.name.toUpperCase()
-        : item.name.replace(/\n/g, " ").toUpperCase();
-
-      // Ligne 1 : Numéro + Nom du produit
+      // Ligne 1 : Numéro + Nom du produit (en Gras *)
       message += `*${index + 1}. ${cleanName}*\n`;
 
-      // Ligne spéciale si une strain/saveur est sélectionnée
-      if (item.variant) {
-        message += `• Strain: ${item.variant.toUpperCase()}\n`;
-      }
-
-      // Quantité
+      // Ligne 2 : Quantité
       message += `• Quantité: ${item.quantity}x ${item.weight}\n`;
 
-      // Prix unitaire
+      // Ligne 3 : Prix unitaire
       message += `• Prix unitaire: ${item.unitPrice.toFixed(2)}€\n`;
 
-      // Total de la ligne
+      // Ligne 4 : Total de la ligne
       message += `• Total: ${item.totalPrice.toFixed(2)}€\n\n`;
     });
 
@@ -2895,11 +2334,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (target.closest(".add-to-cart-btn")) {
       const btn = target.closest(".add-to-cart-btn");
 
-      // 👇 On lit la strain directement depuis le bouton cliqué
-      let selectedVariant = btn.dataset.variant || null;
+      let selectedVariant = null;
 
-      // Fallback ancien système select
-      if (!selectedVariant) {
+      // CAS 1 : Nouveau système (Boutons JARs)
+      const activeVariantBtn = document.querySelector(".variant-btn.active");
+      if (activeVariantBtn) {
+        selectedVariant = activeVariantBtn.dataset.name;
+      }
+      // CAS 2 : Ancien système (Select) - Fallback
+      else {
         const variantSelect = document.getElementById("product-variant-select");
         if (variantSelect) {
           selectedVariant = variantSelect.value;
@@ -2966,7 +2409,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Clic sur "Confirmer la commande" (VERSION WHATSAPP DIRECT)
     if (target.closest("#confirm-order-button")) {
       // 1. TON NUMÉRO WHATSAPP (Format international sans le +)
-      const myPhoneNumber = "33759412821";
+      const myPhoneNumber = "33745907270";
 
       // 2. On prépare le message
       let message = formatOrderMessage();
