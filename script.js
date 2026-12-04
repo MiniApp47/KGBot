@@ -6,62 +6,6 @@ document.addEventListener("DOMContentLoaded", function () {
   tg.setHeaderColor("#2c2c2e");
   tg.setBackgroundColor("#1c1c1d");
 
-  // === Vérification visuelle à chaque nouvelle ouverture de la mini-app ===
-  // Ce contrôle de rotation est côté client et ne remplace pas une sécurité serveur.
-  const captchaRoot = document.getElementById('og-captcha');
-  const captchaArrow = document.getElementById('og-captcha-arrow');
-  const captchaSlider = document.getElementById('og-captcha-slider');
-  const captchaButton = document.getElementById('og-captcha-verify');
-  const captchaStatus = document.getElementById('og-captcha-status');
-
-  if (captchaRoot && captchaArrow && captchaSlider && captchaButton && captchaStatus) {
-    const startingAngles = [42, 69, 97, 122, 154, 193, 224, 257, 288, 322];
-    let angle = 0;
-    let mistakes = 0;
-    let lockedUntil = 0;
-
-    const resetRotation = () => {
-      angle = startingAngles[Math.floor(Math.random() * startingAngles.length)];
-      captchaSlider.value = '0';
-      captchaArrow.style.transform = `rotate(${angle}deg)`;
-    };
-
-    captchaSlider.addEventListener('input', () => {
-      captchaArrow.style.transform = `rotate(${angle + Number(captchaSlider.value)}deg)`;
-      captchaStatus.textContent = '';
-    });
-
-    captchaButton.addEventListener('click', () => {
-      const remaining = lockedUntil - Date.now();
-      if (remaining > 0) {
-        captchaStatus.textContent = `⏳ Attends ${Math.ceil(remaining / 1000)} secondes.`;
-        return;
-      }
-      const normalized = ((angle + Number(captchaSlider.value)) % 360 + 360) % 360;
-      const difference = Math.min(normalized, 360 - normalized);
-      if (difference <= 10) {
-        captchaStatus.textContent = '✅ Vérification réussie !';
-        captchaStatus.classList.add('success');
-        captchaButton.disabled = true;
-        captchaRoot.classList.add('og-captcha-passed');
-        setTimeout(() => captchaRoot.remove(), 350);
-        return;
-      }
-      mistakes += 1;
-      captchaStatus.classList.remove('success');
-      if (mistakes >= 3) {
-        mistakes = 0;
-        lockedUntil = Date.now() + 30000;
-        captchaStatus.textContent = '⏳ Trois erreurs, réessaie dans 30 secondes.';
-      } else {
-        captchaStatus.textContent = '❌ La flèche n’est pas encore droite.';
-      }
-      resetRotation();
-    });
-    resetRotation();
-  }
-
-
   const progressBar = document.getElementById("myBar");
   const loader = document.getElementById("page-loader");
 
@@ -91,32 +35,32 @@ document.addEventListener("DOMContentLoaded", function () {
   const contactLinks = [
     {
       name: "WHATSAPP 📞",
-      url: "https://wa.me/33745907270",
+      url: "https://wa.me/33759412821",
       id: "whatsapp",
       className: "whatsapp", // Il faudra peut-être ajouter ce CSS (Jaune)
       text: "WHATSAPP 📞",
     },
     {
-      name: "CANAL TÉLÉGRAM 💙",
-      url: "https://t.me/+qHFh_JeCp405MTc0",
+      name: "TÉLÉGRAM 💙",
+      url: "https://t.me/kings75",
       id: "telegram-main",
       className: "telegram", // Garde le style Bleu Telegram
-      text: "CANAL TÉLÉGRAM 💙",
+      text: "TÉLÉGRAM 💙",
     },
-    {
-      name: "POTATO / MENU 🥔",
-      url: "https://dympt.org/legacyog75",
-      id: "potato-main",
-      className: "potato", // Garde le style Marron/Doré Potato
-      text: "CANAL POTATO 🥔",
-    },
-    {
-      name: "INSTAGRAM 📸",
-      url: "https://www.instagram.com/og_legacy75?igsh=bG5nc3duNWRxd3Ey&utm_source=qr",
-      id: "instagram",
-      className: "instagram", // Style dégradé Insta
-      text: "INSTAGRAM 📸",
-    },
+    /*  {
+            name: 'POTATO / MENU 🥔',
+            url: 'https://dympt.org/legacyog75',
+            id: 'potato-main',
+            className: 'potato', // Garde le style Marron/Doré Potato
+            text: "CANAL POTATO 🥔"
+        },
+        {
+            name: 'INSTAGRAM 📸',
+            url: 'https://www.instagram.com/og_legacy75?igsh=bG5nc3duNWRxd3Ey&utm_source=qr',
+            id: 'instagram',
+            className: 'instagram', // Style dégradé Insta
+            text: "INSTAGRAM 📸"
+        } */
   ];
 
   // --- DONNÉES DE L'APPLICATION (PISTACHIOBOT) ---
@@ -132,11 +76,10 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategHo.png", // Ton image de catégorie Weed
 
       products: [
-  
         {
-          id: "🧠🍀AMNESIA CORE CUT 🍀🧠",
+          id: "🧠🍀AMNESIA HAZE 🍀🧠",
           flag: "🇳🇱",
-          name: "🧠🍀 AMNESIA CORE CUT 🍀🧠",
+          name: "🧠🍀 AMNESIA HAZE 🍀🧠",
           farm: "🌾 No Farm 🌾",
           promoEligible: true,
           type: "Weed",
@@ -156,7 +99,8 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategJauneUsa.png", // Ton image de catégorie Weed
 
       products: [
-       /*  {
+
+      /*   {
           id: "BISCOTTI 🍪",
           flag: "🇺🇸",
           name: "BISCOTTI 🍪",
@@ -351,8 +295,9 @@ document.addEventListener("DOMContentLoaded", function () {
               price: 350.0,
             },
           ],
-        }, */
-       
+        },
+        */
+      
       ],
     },
     {
@@ -363,7 +308,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategDouble.png", // Ton image de catégorie Weed
 
       products: [
-        {
+   /*           {
   id: 'Pineaple',
   flag: '🇲🇦',
   name: 'Pineaple 🍍🌴',
@@ -398,8 +343,8 @@ document.addEventListener("DOMContentLoaded", function () {
     { weight: '25G', price: 250.00 },
     { weight: '50G', price: 450.00 },
   ]
-},      
-          {
+},    
+         {
           id: "La Bomba x Spriter 💣",
           flag: "🇺🇸",
           name: "La Bomba x Spriter 💣",
@@ -417,6 +362,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "50G", price: 450.0 },
           ],
         },
+
         {
   id: 'Olive Double Static 🫒',
   flag: '🇲🇦',
@@ -553,6 +499,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "10G", price: 140.0 },
           ],
         },
+       */
       ],
     },
     // ============================================================
@@ -566,7 +513,7 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategWeed.png", // Ton image de catégorie Weed
 
       products: [
-            {
+          {
           id: "GrandiFlora🇺🇸",
           flag: "🇺🇸",
           name: "GrandiFlora 🌸👑🇺🇸",
@@ -661,7 +608,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         { weight: '100G', price: 850.00 },
                     ],
         },
-       /*  {
+        /* {
                     id: 'Bhb',
                     flag: '🇺🇸',
                     name: 'Bhb 🎃',
@@ -695,10 +642,8 @@ document.addEventListener("DOMContentLoaded", function () {
                         { weight: '50g', price: 350.00 },
                     ]
                 },  */
-
       ],
     },
-
     {
       id: "FROZEN",
       name: "FROZEN 🇲🇦🍯",
@@ -707,6 +652,135 @@ document.addEventListener("DOMContentLoaded", function () {
       image: "CategFrozen.png", // Ton image de catégorie Weed
 
       products: [
+
+        {
+          id: "Permanant maker🍬🇺🇸",
+          flag: "🇲🇦",
+          name: "Permanant maker🍬🇺🇸",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductPM.png",
+          video: "VideoPM.mp4",
+          description:   "🍬🇺🇸 PERMANANT MAKER — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil sucré et fruité, inspirée des saveurs gourmandes américaines. Permanant Maker développe une identité aromatique riche, mêlant notes candy, touches crémeuses et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🍬 Notes sucrées et candy\n 🍓 Fruits rouges et baies\n 🍦 Crème douce et vanillée\n 🌿 Fond résineux et terreux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d'une ouverture sucrée et fruitée, associant candy, fruits rouges et nuances crémeuses. Des notes résineuses et boisées viennent compléter cette composition, rappelant les profils gourmands américains. 🍬🍓\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et gourmande\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe douceur candy, nuances fruitées et profondeur résineuse. Permanant Maker se distingue par son profil gourmand et son inspiration américaine. 🍬🇺🇸💎",
+          tarifs: [
+            { weight: '5G', price: 70.00 },
+            { weight: '10G', price: 120.00 },
+            { weight: '25G', price: 250.00 },
+          ],
+        },
+        {
+          id: "MelonZ 🍈🍭",
+          flag: "🇲🇦",
+          name: "MelonZ 🍈🍭",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductMZ.png",
+          video: "VideoMZ.mp4",
+          description:   "🍈🍭 MELONZ — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil sucré et fruité, inspirée des saveurs gourmandes de la pastèque et du melon. MelonZ développe une identité aromatique riche, mêlant notes fruitées, touches crémeuses et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🍈 Notes sucrées de melon\n 🍉 Pastèque fraîche et juteuse\n 🍦 Crème douce et vanillée\n 🌿 Fond résineux et terreux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d'une ouverture sucrée et fruitée, associant melon, pastèque et nuances crémeuses. Des notes résineuses et boisées viennent compléter cette composition, rappelant les profils gourmands estivaux. 🍈🍉\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et gourmande\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe douceur fruitée, nuances crémeuses et profondeur résineuse. MelonZ se distingue par son profil gourmand et son inspiration estivale. 🍈🍭💎",
+          tarifs: [
+            { weight: '5G', price: 70.00 },
+            { weight: '10G', price: 120.00 },
+            { weight: '25G', price: 250.00 },
+          ],
+        },
+        {
+          id: "GMO 🧄🧅⛽️",
+          flag: "🇲🇦",
+          name: "GMO 🧄🧅⛽️",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductGMO.png",
+          video: "VideoGMO.mp4",
+          description:   " 🧄🧅 GMO — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil puissant et résineux, inspirée des saveurs intenses de l’ail et de l’oignon. GMO développe une identité aromatique riche, mêlant notes terreuses, touches épicées et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🧄 Notes d’ail et d’oignon\n 🌿 Fond terreux et résineux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d’une ouverture puissante et résineuse, associant ail, oignon et nuances terreuses. Des notes boisées viennent compléter cette composition, rappelant les profils intenses et authentiques. 🧄🧅\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et intense\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe puissance aromatique, nuances terreuses et profondeur résineuse. GMO se distingue par son profil intense et son inspiration authentique. 🧄🧅⛽️💎",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+          ],
+        },
+        {
+          id: "Maracuya 🥭🌴🏖️",
+          flag: "🇲🇦",
+          name: "Maracuya 🥭🌴🏖️",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductM.png",
+          video: "VideoM.mp4",
+          description:   " 🥭🌴🏖️ Maracuya — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil sucré et fruité, inspirée des saveurs tropicales. Maracuya développe une identité aromatique riche, mêlant notes fruitées, touches crémeuses et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🥭 Notes de maracuya\n 🌴 Tropicalité et fraîcheur\n 🍦 Crème douce et vanillée\n 🌿 Fond résineux et terreux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d'une ouverture tropicale et fruitée, associant maracuya, nuances crémeuses et profondeur résineuse. Des notes boisées viennent compléter cette composition, rappelant les profils tropicaux authentiques. 🥭🌴\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et gourmande\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe douceur fruitée, nuances crémeuses et profondeur résineuse. Maracuya se distingue par son profil gourmand et son inspiration tropicale. 🥭🌴🏖️💎",
+          tarifs: [
+                         { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+          ],
+        },
+        {
+          id: "MaroccanPeach 🇲🇦🍑🤤",
+          flag: "🇲🇦",
+          name: "MaroccanPeach 🇲🇦🍑🤤",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductMP.png",
+          video: "VideoMP.mov",
+          description:   " 🍑🍑 MaroccanPeach — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil sucré et fruité, inspirée des saveurs marocaines. MaroccanPeach développe une identité aromatique riche, mêlant notes fruitées, touches crémeuses et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🍑 Notes de pêche marocaine\n 🌴 Tropicalité et fraîcheur\n 🍦 Crème douce et vanillée\n 🌿 Fond résineux et terreux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d'une ouverture tropicale et fruitée, associant pêche, nuances crémeuses et profondeur résineuse. Des notes boisées viennent compléter cette composition, rappelant les profils tropicaux authentiques. 🍑🌴\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et gourmande\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe douceur fruitée, nuances crémeuses et profondeur résineuse. MaroccanPeach se distingue par son profil gourmand et son inspiration tropicale. 🍑🌴🏖️💎",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+          ],
+        },
+        {
+          id: "Fanta 🥤🧡",
+          flag: "🇲🇦",
+          name: "Fanta 🥤🧡",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductF.png",
+          video: "VideoF.mp4",
+          description:   " 🥤🧡 FANTA — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil sucré et fruité, inspirée des saveurs de la célèbre boisson Fanta. Fanta développe une identité aromatique riche, mêlant notes d’agrumes, touches crémeuses et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🥤 Notes d’orange et d’agrumes\n 🍬 Douceur sucrée et candy\n 🍦 Crème douce et vanillée\n 🌿 Fond résineux et terreux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d'une ouverture sucrée et fruitée, associant agrumes, nuances crémeuses et profondeur résineuse. Des notes boisées viennent compléter cette composition, rappelant les profils gourmands estivaux. 🥤🍊\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et gourmande\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe douceur fruitée, nuances crémeuses et profondeur résineuse. Fanta se distingue par son profil gourmand et son inspiration estivale. 🥤🧡💎",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+          ],
+        },
+        {
+          id: "sb x gold cherry 🍊🍒🟣✨",
+          flag: "🇲🇦",
+          name: "sb x gold cherry 🍊🍒🟣✨",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductSBG.png",
+          video: "VideoSBG.mp4",
+          description:   " 🍊🍒🟣✨ sb x gold cherry — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil sucré et fruité, inspirée des saveurs de la célèbre boisson Fanta. Fanta développe une identité aromatique riche, mêlant notes d’agrumes, touches crémeuses et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🍊 Notes d’orange et d’agrumes\n 🍒 Douceur sucrée et candy\n 🍦 Crème douce et vanillée\n 🌿 Fond résineux et terreux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d'une ouverture sucrée et fruitée, associant agrumes, nuances crémeuses et profondeur résineuse. Des notes boisées viennent compléter cette composition, rappelant les profils gourmands estivaux. 🍊🍒\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et gourmande\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe douceur fruitée, nuances crémeuses et profondeur résineuse. Fanta se distingue par son profil gourmand et son inspiration estivale. 🍊🍒🟣✨",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+          ],
+        },
+        {
+          id: "ICC x TropCherry🍦🍒",
+          flag: "🇲🇦",
+          name: "ICC x TropCherry🍦🍒",
+          farm: "TerpValley 🏜️",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductICC.jpg",
+          video: "VideoICC.mov",
+          description:   " 🍍🥥 TropCherry — TERPVALLEY 🏜️\n\n Une sélection FROZEN au profil sucré et fruité, inspirée des saveurs tropicales. TropCherry développe une identité aromatique riche, mêlant notes fruitées, touches crémeuses et fond résineux. 🇲🇦💎✨\n\n 👃 Profil aromatique :\n 🍍 Notes de mangue et de papaye\n 🌴 Tropicalité et fraîcheur\n 🍦 Crème douce et vanillée\n 🌿 Fond résineux et terreux\n 🪵 Accents boisés subtils\n 🔥 Finition aromatique persistante\n\n 🌈 Signature aromatique :\n Un profil imaginé autour d'une ouverture tropicale et fruitée, associant fruits exotiques, nuances crémeuses et profondeur résineuse. Des notes boisées viennent compléter cette composition, rappelant les profils tropicaux authentiques. 🍍🌴\n\n 🧤 Texture & présentation :\n 💎 Catégorie FROZEN\n 🇲🇦 Inspiration marocaine\n 🌿 Univers résineux et authentique\n ✨ Présentation soignée\n 👑 Identité premium et gourmande\n\n 🏆 Le verdict :\n Une identité élégante et pleine de caractère, qui associe douceur fruitée, nuances crémeuses et profondeur résineuse. TropCherry se distingue par son profil gourmand et son inspiration tropicale. 🍍🥥🏖️💎",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+          ],
+        },
          {
           id: "Dulce De Uva",
           flag: "🇲🇦",
@@ -792,6 +866,91 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "25G", price: 200.0 },
                     ],
         },
+            {
+          id: "Dulce De Uva",
+          flag: "🇲🇦",
+          name: "Dulce De Uva 🇲🇦🍇",
+          farm: "🌾 No Farm 🌾",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductDUV.jpg",
+          video: "",
+          description:
+            " 🍇❄️ DULCE DE UVA — FROZEN PREMIUM ❄️🍇\n\nUne sélection Frozen à l'identité fruitée, douce et gourmande. Dulce De Uva évoque un univers aromatique inspiré des raisins mûrs, des baies sucrées et des desserts aux fruits rouges. 🇲🇦✨\n\n👃 Profil aromatique :\n🍇 Raisin noir et fruits rouges\n🍬 Douceur candy fruitée\n🍦 Fond légèrement crémeux\n🌿 Nuances végétales subtiles\n🌸 Petite touche florale\n\n🌈 Signature aromatique :\nUn profil imaginé autour d'une ouverture fruitée dominée par les raisins, accompagnée de nuances sucrées et crémeuses. L'ensemble rappelle un dessert aux fruits rouges, gourmand et raffiné. 🍇🍬\n\n❄️ Texture & présentation :\n💎 Sélection Frozen premium\n🧊 Univers frais et fruité\n🇲🇦 Inspiration marocaine\n✨ Signature douce et gourmande\n🔥 Identité aromatique expressive\n\n🏆 Le verdict :\nUne Frozen élégante qui associe douceur fruitée, nuances crémeuses et profondeur aromatique dans un univers gourmand. 🍇❄️🔥",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+                  ],
+        },
+         {
+          id: "GMO 🧄🧅⛽️",
+          flag: "🇲🇦",
+          name: "GMO 🧄🧅⛽️",
+          farm: "🌾 No Farm 🌾",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductGM.jpg",
+          video: "",
+          description:
+            " 🧄🧅 GMO — FROZEN PREMIUM ❄️🧄\n\nUne sélection Frozen à l'identité puissante, résineuse et aromatique. GMO se distingue par un profil gassy et terreux, avec des nuances végétales et une texture soignée. Une signature expressive pour les amateurs de profils plus lourds et caractériels. 🇲🇦✨\n\n👃 Profil aromatique :\n🧄 Notes d’ail et d’oignon\n🌿 Fond végétal et terreux\n🔥 Nuances résineuses intenses\n❄️ Fraîcheur aromatique marquée\n🍋 Petite touche citronnée\n\n🌈 Signature aromatique :\nUn profil imaginé autour d’une ouverture gassy et résineuse, suivie de notes terreuses et végétales. Des nuances plus fraîches et légèrement citronnées viennent compléter l’ensemble, pour une identité à la fois puissante et expressive. 🧄🧅\n\n❄️ Texture & présentation :\n💎 Sélection Frozen premium\n🧊 Univers frais et résineux\n🇲🇦 Inspiration marocaine\n✨ Signature aromatique intense\n🔥 Identité gassy et caractéristique\n\n🏆 Le verdict :\nUne Frozen puissante et expressive, qui associe gassy, terreux et résineux dans une identité aromatique très marquée. 🧄🧅⛽️❄️",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+                  ],
+        },
+         {
+          id: "SuperBoof 🇲🇦",
+          flag: "🇲🇦",
+          name: "SuperBoof 🇲🇦",
+          farm: "🌾 No Farm 🌾",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductSBO.png",
+          video: "VideoSBO.mp4",
+          description:
+            "🍊❄️ SUPERBOOF — FROZEN PREMIUM ❄️🍊\n\nUne sélection Frozen à l'identité fruitée, fraîche et moderne. SuperBoof se distingue par un profil aromatique expressif, mêlant agrumes, douceur gourmande et nuances légèrement crémeuses. Une signature lumineuse et bien travaillée pour les amateurs de profils premium. 🇲🇦✨\n\n👃 Profil aromatique :\n🍊 Orange douce et mandarine\n🍋 Zestes d’agrumes frais\n🍬 Nuances candy fruitées\n🍦 Fond crémeux et léger\n🌿 Petite touche végétale propre\n\n🌈 Signature aromatique :\nUn profil imaginé autour d’une ouverture vive et fruitée, dominée par des notes d’agrumes sucrés. Des nuances plus douces et crémeuses viennent ensuite équilibrer l’ensemble, pour une identité à la fois fraîche, gourmande et moderne. 🍊🍬\n\n❄️ Texture & présentation :\n💎 Sélection Frozen premium\n🧊 Univers frais et fruité\n🇲🇦 Inspiration marocaine\n✨ Signature propre et élégante\n🔥 Identité aromatique expressive\n\n🏆 Le verdict :\nUne Frozen lumineuse et gourmande, qui associe fraîcheur des agrumes, douceur candy et rondeur crémeuse dans une identité moderne et très agréable. 🍊❄️🔥",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+                  ],
+        },
+          {
+          id: "Mandarina",
+          flag: "🇺🇸",
+          name: "Mandarina 🍊",
+          farm: "🌾 No Farm 🌾",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductMA.jpg",
+          video: "VideoMA.mp4",
+          description:
+            "🍊❄️ MANDARINA — FROZEN PREMIUM ❄️🍊\n\nUne sélection Frozen à l'identité fruitée, lumineuse et tropicale. Mandarina évoque toute la fraîcheur des agrumes, avec une belle douceur inspirée des mandarines mûres et des oranges sucrées. 🇺🇸✨\n\n👃 Profil aromatique :\n🍊 Mandarine mûre et juteuse\n🍋 Zestes d'agrumes frais\n🍬 Nuances candy fruitées\n🍯 Fond légèrement miellé\n🌸 Petite touche florale\n\n🌈 Signature aromatique :\nUne composition imaginée autour d'une ouverture vive et citronnée, suivie d'une douceur fruitée rappelant la mandarine fraîche. Les nuances sucrées et florales apportent une identité ensoleillée et gourmande. 🍊🌞\n\n❄️ Texture & présentation :\n💎 Sélection Frozen\n🧊 Univers frais et fruité\n🍊 Inspiration agrumes\n✨ Identité tropicale et lumineuse\n\n🏆 Le verdict :\nUne signature ensoleillée qui met la mandarine à l'honneur. Entre agrumes frais, douceur fruitée et nuances gourmandes, Mandarina affiche une identité pleine de fraîcheur. 🍊❄️🔥",
+          tarifs: [
+              { weight: '5G', price: 70.00 },
+              { weight: '10G', price: 120.00 },
+              { weight: '25G', price: 250.00 },
+                  ],
+        },
+         {
+          id: "Frosty",
+          flag: "🇺🇸",
+          name: "Frosty ❄️",
+          farm: "🌾 No Farm 🌾",
+          promoEligible: true,
+          type: "FROZEN",
+          image: "ProductFY.jpg",
+          video: "",
+          description:
+                  "⛽❄️ FROSTY — FROZEN 160/73U ❄️⛽\n\nUne sélection Frozen premium au profil gassy, frais et puissant en arômes. Frosty Diesel se distingue par une identité diesel bien marquée, une texture soignée et une belle profondeur aromatique destinée aux amateurs de profils plus lourds et caractériels. 🇺🇸🔥\n\n👃 Profil aromatique :\n⛽ Notes diesel et gassy bien présentes\n🍋 Petite touche citronnée fraîche\n🌿 Fond végétal propre\n🔥 Finition résineuse intense\n❄️ Fraîcheur aromatique marquée\n\n👅 Goût :\nEn bouche, Frosty Diesel développe une attaque riche et aromatique, dominée par des notes gassy et légèrement citronnées. Le profil reste profond, propre et long en bouche, avec une finale résineuse qui apporte beaucoup de caractère. 😮‍💨⛽\n\n❄️ Texture & qualité :\n💎 Frozen 160/73u soigneusement sélectionné\n🤲 Texture propre et agréable à travailler\n🌈 Arômes bien conservés\n☁️ Dégustation dense et savoureuse\n🔥 Profil gassy, frais et premium\n\n🏆 Le verdict :\nUne Frozen de caractère, idéale pour ceux qui aiment les profils diesel, résineux et bien marqués. Frosty Diesel combine fraîcheur, intensité aromatique et finition premium dans une sélection très solide. ⛽❄️🔥",
+                tarifs: [
+            { weight: "5G", price: 50.0 },
+            { weight: "10G", price: 90.0 },
+            { weight: "25G", price: 200.0 },
+                    ],
+        },
       ],
     },
     {
@@ -801,8 +960,8 @@ document.addEventListener("DOMContentLoaded", function () {
       quality: "3X FILTRE PREMIUM 🇲🇦🍫",
       image: "Categ3X.png", // Ton image de catégorie Weed
 
-      products: [
-         {
+      products: [/* 
+        {
           id: "Peach Oz ⭐",
           flag: "🇲🇦",
           name: "Peach Oz ⭐",
@@ -840,8 +999,7 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "100G", price: 400.0 },
           ],
         },
-       
-      ],
+       */],
     },
     {
       id: "HASH",
@@ -869,13 +1027,13 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "100g", price: 350.0 },
           ],
         },
-         {
+          {
           id: "Jaune Mousseux 🌰",
           flag: "🇲🇦",
           name: "Jaune Mousseux 🌰",
           farm: "🌾 No Farm 🌾",
           promoEligible: true,
-          type: "Hash",
+          type: "Weed",
           image: "ProductJM.png",
           video: "VideoJM.mp4",
           description:
@@ -887,9 +1045,620 @@ document.addEventListener("DOMContentLoaded", function () {
             { weight: "100g", price: 310.0 },
           ],
         },
-      ]
-    }
-  /*
+      ],
+    },
+
+    {
+      id: "EXTRA",
+      name: "EXTRA 🔞",
+      type: "EXTRA",
+      quality: "EXTRA 🔞",
+      image: "CategExtra.png",
+
+      // 👇 Sous-catégories de EXTRA
+      farms: [
+        {
+          id: "COKE",
+          name: "COKE 🥚",
+          image: "",
+          badgeText: "",
+          products: [
+            {
+              id: "Pink Scales 🪸",
+              flag: "🇱🇧",
+              name: "Pink Scales 🪸",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              type: "Weed",
+              image: "ProductPink.png",
+              video: "VideoPink.mp4",
+              description: "100% de pureter ",
+              tarifs: [
+                { weight: "1g", price: 80.0 },
+                { weight: "2g", price: 140.0 },
+                { weight: "5g", price: 320.0 },
+                { weight: "10g", price: 600.0 },
+              ],
+            },
+            {
+              id: "La Colombienne",
+              flag: "🇨🇴",
+              name: "La Colombienne 🇨🇴",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              /* clickable: false, */
+              type: "Weed",
+              image: "Product777.png",
+              video: "Video777.mp4",
+              description: "94% de pureter ",
+              tarifs: [
+                { weight: "1g", price: 60.0 },
+                { weight: "2g", price: 100.0 },
+                { weight: "5g", price: 200.0 },
+                { weight: "10g", price: 370.0 },
+              ],
+            },
+            {
+              id: "Fish Scales 🐟",
+              flag: "🇱🇧",
+              name: "Fish Scales 🐟",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              type: "Weed",
+              image: "ProductFish.png",
+              video: "VideoFish.mp4",
+              description: "100% de pureter ",
+              tarifs: [
+                { weight: "1g", price: 70.0 },
+                { weight: "2g", price: 130.0 },
+                { weight: "5g", price: 300.0 },
+                { weight: "10g", price: 550.0 },
+              ],
+            },
+            /* {
+              id: "Fish Scales 🐟",
+              flag: "🇱🇧",
+              name: "Fish Scales 🐟",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              type: "Weed",
+              image: "ProductFish.png",
+              video: "VideoFish.mp4",
+              description: "100% de pureter ",
+              tarifs: [
+                { weight: "1g", price: 70.0 },
+                { weight: "2g", price: 130.0 },
+                { weight: "5g", price: 300.0 },
+                { weight: "10g", price: 550.0 },
+              ],
+            },
+            {
+              id: "Pink Scales 🪸",
+              flag: "🇱🇧",
+              name: "Pink Scales 🪸",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              type: "Weed",
+              image: "ProductPink.png",
+              video: "VideoPink.mp4",
+              description: "100% de pureter ",
+              tarifs: [
+                { weight: "1g", price: 80.0 },
+                { weight: "2g", price: 140.0 },
+                { weight: "5g", price: 320.0 },
+                { weight: "10g", price: 600.0 },
+              ],
+            }, */
+          ],
+        },
+
+        {
+          id: "extasy",
+          name: "extasy 🍬",
+          image: "",
+          badgeText: "",
+          products: [
+             {
+              id: "Blue",
+              flag: "💎",
+              name: "Blue 💙",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              type: "Weed",
+              image: "ProductBL.png",
+              video: "VideoBL.mp4",
+              description: "",
+              tarifs: [
+                { weight: "1", price: 10.0 },
+                { weight: "5", price: 30.0 },
+                { weight: "10", price: 50.0 },
+              ],
+            }, 
+            /* {
+              id: "Rolex 280mg",
+              flag: "💎",
+              name: "Rolex 280mg ",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              type: "Weed",
+              image: "ProductRolex.jpg",
+              //video: "VideoPink.mp4",
+              description: "",
+              tarifs: [
+                { weight: "1", price: 10.0 },
+                { weight: "5", price: 30.0 },
+                { weight: "10", price: 50.0 },
+              ],
+            }, */
+          ],
+        },
+        {
+          id: "ketamine",
+          name: "ketamine 🔥",
+          image: "",
+          badgeText: "",
+          products: [
+            {
+              id: "Needles 💠",
+              flag: "💎",
+              name: "Needles 💠",
+              farm: "🌾 No Farm 🌾",
+              promoEligible: true,
+              type: "Weed",
+              image: "ProductNeed.jpg",
+              video: "VideoNedd.mp4",
+              description: "",
+              tarifs: [
+                { weight: "1g", price: 20.0 },
+                { weight: "2g", price: 30.0 },
+                { weight: "5g", price: 50.0 },
+                { weight: "10g", price: 90.0 },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+
+    /*      // ============================================================
+        // CATEGORIE 2 : HASH 🍫
+        // ============================================================
+        {
+            id: 'HASH',
+            name: '🍫 HASH',
+            type: 'Hash',
+            quality: '🍫 Hashish',
+            image: 'CategExctra.png',
+
+            farms: [
+                // 1. JAUNE CRÉMEUX 🍯
+                {
+                    id: 'JAUNE_CREMEUX',
+                    name: 'JAUNE CRÉMEUX 🍯',
+                    image: '',
+                    badgeText: 'Classique',
+                    products: [
+                        {
+                            id: 'Og',
+                            flag: '🇪🇸',
+                            name: '🧽 OG KUSH & BUBAA KUSH 🧽',
+                            farm: '🌾 No Farm 🌾',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductOg.jpg',
+                            video: 'VideoOg.mov',
+                            description: '🧽Jaune mousseux top crème 🧽⬇️ \n\n - Jaune crémeux comme on aime avec bonne défonce  🚬 \n -super odeur de bonne plante 🌱',
+                            tarifs: [
+                                { weight: '10g', price: 40.00 },
+                                { weight: '25g', price: 100.00 },
+                                { weight: '50g', price: 160.00 },
+                                { weight: '100g', price: 280.00 },
+                            ]
+                        }
+                    ]
+                },
+
+                // 2. CALI MOUSSE 🧬 (Nouvelle entrée distincte)
+                {
+                    id: 'CALI_MOUSSE_BTN',
+                    name: 'CALI MOUSSE 🧬',
+                    image: '', // Mets l'image qui correspond au Cali Mousse
+                    badgeText: 'Filtré',
+                    products: [
+                  
+                    ]
+                },
+
+                // 3. DRY SIFT HASH ⚡️ 
+                {
+                    id: 'DRY_SIFT',
+                    name: 'DRY SIFT HASH ⚡️',
+                    image: '',
+                    badgeText: '90u',
+                    products: [
+                        {
+                            id: 'feat',
+                            flag: '🇲🇦',
+                            name: 'Barbara punch 90u⚡️',
+                            farm: 'Goat Farmers 🐐🍀',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductFeat.png',
+                            video: 'VideoFeat.mov',
+                            description: 'Réel collaborations avec La farmz Goat farmers \n ( single source marocain de grande qualité )',
+                            tarifs: [
+                                { weight: '10g', price: 60.00 },
+                                { weight: '25g', price: 150.00 },
+                                { weight: '50g', price: 250.00 },
+                                { weight: '100g', price: 430.00 },
+                            ]
+                        }
+                       
+                    ]
+                },
+
+                // 4. 120U PREMIUM (Avec les options de goût qu'on a ajoutées)
+                {
+                    id: '120U_PREMIUM',
+                    name: '120U PREMIUM 🛖',
+                    image: '',
+                    badgeText: 'Top Qualité',
+                    products: [
+                        {
+                            id: '120u',
+                            flag: '🇲🇦',
+                            name: '🛖 120u Premium 2026',
+                            farm: 'DHF FARMZ ✨',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductPapaya.png',
+                            images: [
+                                'ProductGrandDaddy.jpg',
+                                'ProductPapaya.jpg',
+                            ],
+                            video: 'VideoPapaya.mov',
+                            description: 'La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
+
+                            // 👇 NOUVELLE STRUCTURE
+                            variantTitle: 'Choisis ton goût 🥣 :',
+                            jars: [
+                                { name: 'PAPAYA BOMB', emoji: '🥤🧨', colorClass: 'style-red' },
+                                { name: 'LA GRANDADDY', emoji: '☔️☔️', colorClass: 'style-purple' }
+                            ],
+
+                            tarifs: [
+                                { weight: '10g', price: 70.00 },
+                                { weight: '25g', price: 170.00 },
+                                { weight: '50g', price: 230.00 },
+                                { weight: '100g', price: 450.00 },
+                            ]
+                        },
+                        {
+                            id: 'PURPLE',
+                            flag: '🇲🇦',
+                            name: 'PURPLE CREAM',
+                            farm: 'DHF FARMZ ✨',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductCream.png',
+                            video: 'VideoCream.mov',
+                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
+                            tarifs: [
+                                { weight: '10g', price: 70.00 },
+                                { weight: '25g', price: 170.00 },
+                                { weight: '50g', price: 230.00 },
+                                { weight: '100g', price: 450.00 },
+                            ]
+                        },
+                        {
+                            id: 'BLUE ZUSHI',
+                            flag: '🇲🇦',
+                            name: 'BLUE ZUSHI',
+                            farm: 'DHF FARMZ ✨',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductBlueZ.png',
+                            video: 'VideoBlueZ.mov',
+                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
+                            tarifs: [
+                                { weight: '10g', price: 70.00 },
+                                { weight: '25g', price: 170.00 },
+                                { weight: '50g', price: 230.00 },
+                                { weight: '100g', price: 450.00 },
+                            ]
+                        },
+                        {
+                            id: 'CANDY GANE',
+                            flag: '🇲🇦',
+                            name: 'CANDY GANE',
+                            farm: 'DHF FARMZ ✨',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductGane.png',
+                            video: 'VideoGane.mov',
+                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
+                            tarifs: [
+                                { weight: '10g', price: 70.00 },
+                                { weight: '25g', price: 170.00 },
+                                { weight: '50g', price: 230.00 },
+                                { weight: '100g', price: 450.00 },
+                            ]
+                        },
+                        {
+                            id: 'HEAD BANGER',
+                            flag: '🇲🇦',
+                            name: 'HEAD BANGER',
+                            farm: 'DHF FARMZ ✨',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductHead.png',
+                            video: 'VideoHead.mov',
+                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
+                            tarifs: [
+                                { weight: '10g', price: 70.00 },
+                                { weight: '25g', price: 170.00 },
+                                { weight: '50g', price: 230.00 },
+                                { weight: '100g', price: 450.00 },
+                            ]
+                        },
+                        {
+                            id: 'UNICORNZ ÉLITE',
+                            flag: '🇲🇦',
+                            name: 'UNICORNZ ÉLITE',
+                            farm: 'DHF FARMZ ✨',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductUni.png',
+                            video: 'VideoUni.mov',
+                            description: '🛖 120u Premium 2026 \n\n La maison et connue 🏠🔥\n un super 120u prenium 🤝 \n Sec petant avec un goût assez fruité...',
+                            tarifs: [
+                                { weight: '10g', price: 70.00 },
+                                { weight: '25g', price: 170.00 },
+                                { weight: '50g', price: 230.00 },
+                                { weight: '100g', price: 450.00 },
+                            ]
+                        },
+                    ]
+                },
+
+                // 5. FROZEN PREMIUM ❄️
+                {
+                    id: 'FROZEN',
+                    name: 'FROZEN PREMIUM ❄️',
+                    image: '',
+                    badgeText: 'Terps',
+                    products: [
+                        {
+                            id: 'Buchettes',
+                            flag: '🇲🇦',
+                            name: 'Buchettes 🪵',
+                            farm: 'Singe Source ♻️',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductBuchettes.jpg',
+                            videos: [
+                                'VideoBuch.mov', // Ta 1ère vidéo
+                                'VideoBuch2.mov'  // Ta 2ème vidéo
+                            ],
+                            description: '🎄❄️ Exclu Uniquement chez nous Noël chez PISTACHIO420 🌿🔥\n\n ~ Extraction haut de gamme, arômes ultra frais✨ \n ~ texture propre et qualité premium 🥇 \n\n 🎄😮‍💨 Cette année, la bûche de Noël se déguste aussi en version Fresh Frozen ❄️🔥',
+
+                            // 👇 NOUVELLE STRUCTURE
+                            variantTitle: 'Saveurs Frozen ❄️ :', 
+                            jars: [
+                                { name: 'RS11', emoji: '💨💨', colorClass: 'style-purple' },
+                                { name: 'I.C.C', emoji: '🍦🍦', colorClass: 'style-brown' },
+                            ],
+
+                            tarifs: [
+                                { weight: '🪵x1', price: 130.00 },               
+                                { weight: '🪵x2', price: 250.00 },
+                                { weight: '🪵x4', price: 420.00 },
+
+
+                            ]
+                        },
+                        {
+                            id: 'Frozensift',
+                            flag: '🇲🇦',
+                            name: '🫒 Frozen sift ⚡️🏆',
+                            farm: '🌾 No Farm 🌾',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductSift.jpg',
+                            videos: [
+                                'VideoSift.mov', // Ta 1ère vidéo
+                                'VideoSift2.mov'  // Ta 2ème vidéo
+                            ],
+                            description: '🏠 No FARMZ incroyable 🏆   \n Vous les connaissait déjà produit plus que satisfaisant 🥇\n  Sec pétante 🫡\n Défonce super présente ces pour les gros pec 🤓\n 130 chez nous 😋😋\n On me chuchote que sa les vend 170 en I.D.F 🤭🤭',
+
+                            // 👇 NOUVELLE STRUCTURE
+                            variantTitle: 'Saveurs Frozen ❄️ :',
+                            jars: [
+                                { name: 'POISON', emoji: '💀', colorClass: 'style-purple' },
+                                { name: 'ORANGE GROW', emoji: '🍊', colorClass: 'style-orange' },
+                                { name: 'OREOZ', emoji: '🍩', colorClass: 'style-brown' },
+                                { name: 'PANNACOTA', emoji: '🍮', colorClass: 'style-red' },
+
+                            ],
+
+                            tarifs: [
+                                { weight: '🫒x1', price: 130.00 },               
+                                { weight: '🫒x3', price: 350.00 },
+                                { weight: '🫒x5', price: 500.00 },
+                            ]
+                        },
+                        
+                        {
+                            id: 'FrozenSource',
+                            flag: '⚡️',
+                            name: '🇲🇦Frozen Sift Hash ⚡️🌬️',
+                            farm: 'LA SOURCE 🥇',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductSource.png',
+                               images: [
+                                'ProductSource.png',
+                                'ProductSource2.jpg',
+                            ],
+                            videos: [
+                                'VideoSource.mov', // Ta 1ère vidéo
+                                'VideoSource2.mov'  // Ta 2ème vidéo
+                            ],
+                            description: '~ Saison 2026 🪐 \n La source 🏠 Nous à sortie un ❄️ magnifique 🔥 \n Le goût l’odeur tout et la 🏆 \n Juste les vidéo donne envie 😋',
+
+                            // 👇 NOUVELLE STRUCTURE
+                            variantTitle: 'Choisis ton goût 🥣 :',
+                            jars: [
+                                { name: 'Pink passion', emoji: '👛❤️‍🔥', colorClass: 'style-passion' },
+                                { name: 'Water melon ', emoji: '🍈 💦', colorClass: 'style-melon' }
+                            ],
+
+                            tarifs: [
+                                { weight: '10g', price: 130.00 },
+                                { weight: '25g', price: 250.00 },
+                                { weight: '50g', price: 370.00 },
+                            ]
+                        }
+                    ]
+                },
+
+                // 6. STATIC MOROCCO 🇲🇦
+                {
+                    id: 'STATIC_MOROCCO',
+                    name: 'STATIC MOROCCO 🇲🇦',
+                    image: '', // Mets une image de Static
+                    badgeText: 'Saison 2026',
+                    products: [
+                        {
+                            id: 'Tepo / Gelato',
+                            flag: '🇲🇦',
+                            name: 'Tepo / Gelato 🦅',
+                            farm: '🏠 STATIC NO FARMZ',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductTepo.jpg',
+                            video: 'VideoTepo.mov',
+                            description: '180/90u 🍁',
+                            tarifs: [
+                                { weight: '5g', price: 70.00 },
+                                { weight: '10g', price: 130.00 },
+                            ]
+                        },
+                        {
+                            id: 'Black',
+                            flag: '🇲🇦',
+                            name: 'Black Cherry 🍒',
+                            farm: '🏠 STATIC NO FARMZ',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductBlack.jpg',
+                            video: 'VideoBlack.mov',
+                            description: 'Un static marocain haut de gamme, travaillé avec soin, qui se distingue immédiatement par son profil aromatique intense et profond.🥇⚡️ 🏆 \n Un static marocain de très haut niveau, axé sur une intensité aromatique rare, avec un profil Black Cherry sombre, sucré et profond. Idéal pour ceux qui privilégient l’odeur, le goût et la finesse du filtrage. 🔱',
+                            tarifs: [
+                                { weight: '5g', price: 80.00 },
+                                { weight: '10g', price: 150.00 },
+                                { weight: '20g', price: 250.00 },
+                            ]
+                        },
+                        {
+                            id: '220u',
+                            flag: '🇲🇦',
+                            name: 'K.G.F STATIC 🏆🥇',
+                            farm: 'KILO GRAMMES FARMERZ ⚡️',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductKgf.png',
+                          
+                            video: 'VideoKgf.mov',
+                            description: 'K.G.F STATIC 🏆🥇 \n Un produit d’exception de la maison KGF 🏆 \n uJamais déçu 🥇 \n Goût plus fumette douce mes en même temp forte 💪\n Une odeur qui se dégage quand tu allume le joint wahouu 🔱🔱🔥 🏠🔥\n\n 190/220u ( Réal no fake )🔥',
+
+                            // 👇 NOUVELLE STRUCTURE
+                            variantTitle: 'Choisis ton goût 🥣 :',
+                            jars: [
+                                { name: 'CHEERY CAKE X ORANGE PUNCH', emoji: '🍒🍊', colorClass: 'style-red' },
+                                { name: 'LAMPONI', emoji: '✅', colorClass: 'style-brown' }
+                            ],
+
+                            tarifs: [
+                                { weight: '5g', price: 90.00 },
+                                { weight: '10g', price: 160.00 },
+                      
+                            ]
+                        }
+                    ]
+                },
+
+                // 7. STATIC USA 🇺🇸
+                {
+                    id: 'STATIC_USA',
+                    name: 'STATIC USA 🇺🇸',
+                    image: '',
+                    badgeText: 'Exclusif',
+                    products: [
+                        {
+                            id: 'StaticUSA',
+                            flag: '🇺🇸',
+                            name: '🗽 Kevin breats 🇺🇸',
+                            farm: 'BLOOD&PRESS 🔱',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductKevin.png',
+                            video: 'VideoKevin.mov',
+                            description: '~Un hybride premium combinant la gourmandise crémeuse Forbidden et les notes sucrée de son fruit. 🍇   \n ~ En bouche ou à l’odeur on sent que sa était travailler avec amour 😍 🇺🇸\n ~Arômes sucrés, texture résineuse et pétante après mutation légère🌬️💨 et profil terpène riche🔥🧨 \n ~Déjà connue des habituer 🥇🏅🎖️',
+                            tarifs: [
+                                { weight: '1g', price: 40.00 },
+                                { weight: '3g', price: 100.00 },
+                                { weight: '10g', price: 320.00 },
+
+                            ]
+                        },
+                        {
+                            id: 'HASHIVAStaticUSA',
+                            flag: '🇺🇸',
+                            name: '🇺🇸💎 CANDY BEZELS 💎🇺🇸',
+                            farm: 'HASHIVA STATIC 💙',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductBezels.jpg',
+                            video: 'VideoBezels.mov',
+                            description: '💎 HASHIVA STATIC USA 💎 \n Straight from USA 🇺🇸, ce static sift d’élite affiche une robe dorée brillante ✨🍯, résultat d’un tri ultra-clean et d’un savoir-faire top-shelf 🧬.\n\n Profil terpènique candy luxury 🍬🍭 : \n 🍓 fruits sucrés \n 🍬 bonbon haut de gamme \n ⛽ touche gazzy crémeuse signature US',
+                            tarifs: [
+                                { weight: '2g', price: 80.00 },
+                                { weight: '5g', price: 180.00 },
+                                { weight: '10g', price: 330.00 },
+
+                            ]
+                        },
+                    ]
+                },
+                // 8. EXCTRACTION 🇺🇸
+                {
+                    id: 'ExctraUsa',
+                    name: 'EXCTRACTION 🇺🇸',
+                    image: '',
+                    badgeText: 'Piatella',
+                    products: [
+                        {
+                            id: 'LEMON TREEZ',
+                            flag: '🇺🇸',
+                            name: '🍋 LEMON TREEZ 🌲',
+                            farm: 'PIATELLA ALBINOS 🧉',
+                            promoEligible: true,
+                            type: 'Hash',
+                            image: 'ProductKevin.png',
+                            video: 'VideoKevin.mov',
+                            description: '159/73u 🎖️',
+                            tarifs: [
+                                { weight: '1g', price: 50.00 },
+                                { weight: '5g', price: 220.00 },
+                                { weight: '10g', price: 380.00 },
+
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
         // ============================================================
     // CATEGORIE 3 : PACKS DE NOEL 🎄
     // ============================================================
@@ -1135,21 +1904,21 @@ document.addEventListener("DOMContentLoaded", function () {
       backButton.innerHTML = `<svg width="24" height="24" viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg> ${category.name}`;
       backButton.style.cssText = `
             border: none;
-            color: #f16101;
-            padding: 40px;
-            font-weight: 700;
-            cursor: pointer;
-            gap: 10px;
-            box-sizing: border-box;
-            margin-top: 3vh;
-            font-family: Copperplate;
-            height: 7vh;
-            font-size: 1.8vh;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(194deg, rgb(100 35 33), #0000004f);
+            color: rgb(201 156 66);
+    padding: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    gap: 10px;
+    box-sizing: border-box;
+    margin-top: 3vh;
+    font-family: Copperplate;
+    height: 7vh;
+    font-size: 1.8vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
             border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
@@ -1176,21 +1945,21 @@ document.addEventListener("DOMContentLoaded", function () {
 
       backButton.style.cssText = `
             border: none;
-            color: #f16101;
-            padding: 40px;
-            font-weight: 700;
-            cursor: pointer;
-            gap: 10px;
-            box-sizing: border-box;
-            margin-top: 3vh;
-            font-family: Copperplate;
-            height: 7vh;
-            font-size: 1.8vh;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(194deg, rgb(100 35 33), #0000004f);
+           color: rgb(201 156 66);
+    padding: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    gap: 10px;
+    box-sizing: border-box;
+    margin-top: 3vh;
+    font-family: Copperplate;
+    height: 7vh;
+    font-size: 1.8vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
             border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
@@ -1221,21 +1990,21 @@ document.addEventListener("DOMContentLoaded", function () {
               ><path fill="currentColor" d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>  ${farm.name}`;
       backButton.style.cssText = `
             border: none;
-            color: white;
-            padding: 40px;
-            font-weight: 700;
-            cursor: pointer;
-            gap: 10px;
-            box-sizing: border-box;
-            margin-top: 3vh;
-            font-family: Copperplate;
-            height: 7vh;
-            font-size: 1.8vh;
-            width: 100%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: linear-gradient(182deg, #480092, transparent);
+           color: rgb(201 156 66);
+    padding: 40px;
+    font-weight: 700;
+    cursor: pointer;
+    gap: 10px;
+    box-sizing: border-box;
+    margin-top: 3vh;
+    font-family: Copperplate;
+    height: 7vh;
+    font-size: 1.8vh;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(194deg, rgb(110 69 20), rgba(0, 0, 0, 0.31));
                         border-radius: 10px;`;
 
       filterContainer.prepend(backButton);
@@ -1654,49 +2423,65 @@ document.addEventListener("DOMContentLoaded", function () {
 
     showPage("page-product");
 
-    // Réattache les événements (pour les variantes de couleurs)
+    // Réattache les événements pour les variantes + stocke la strain choisie sur les boutons panier
     if (product.jars && product.jars.length > 0) {
-      const variantBtns = document.querySelectorAll(".variant-btn");
-      const cartBtns = document.querySelectorAll(".add-to-cart-btn");
-      const updateCartButtonsColor = (colorClass) => {
-        cartBtns.forEach((btn) => {
-          btn.classList.remove(
-            "style-purple",
-            "style-red",
-            "style-green",
-            "style-yellow",
-            "style-orange",
-            "style-brown",
-            "style-passion",
-            "style-melon",
-            "style-gold",
-            "style-cherry",
-            "style-glue",
-            "style-blue",
-            "style-pink",
-            "style-indigo",
-            "style-silver",
-            "style-white",
-            "style-grape",
-            "style-fanta",
-            "style-dark",
-          );
-          if (colorClass) btn.classList.add(colorClass);
+      const variantBtns = detailsContainer.querySelectorAll(".variant-btn");
+      const cartBtns = detailsContainer.querySelectorAll(".add-to-cart-btn");
+
+      const variantClasses = [
+        "style-purple",
+        "style-red",
+        "style-green",
+        "style-yellow",
+        "style-orange",
+        "style-brown",
+        "style-passion",
+        "style-melon",
+        "style-gold",
+        "style-cherry",
+        "style-glue",
+        "style-blue",
+        "style-pink",
+        "style-indigo",
+        "style-silver",
+        "style-white",
+        "style-grape",
+        "style-fanta",
+        "style-dark",
+      ];
+
+      const updateCartButtonsVariant = (activeBtn) => {
+        const selectedVariant = activeBtn ? activeBtn.dataset.name : "";
+        const colorClass = activeBtn ? activeBtn.dataset.colorClass : "";
+
+        cartBtns.forEach((cartBtn) => {
+          // 👇 IMPORTANT : on garde la strain choisie directement sur le bouton Ajouter
+          cartBtn.dataset.variant = selectedVariant;
+
+          cartBtn.classList.remove(...variantClasses);
+          if (colorClass) cartBtn.classList.add(colorClass);
         });
       };
-      updateCartButtonsColor(product.jars[0].colorClass);
+
+      // Variante par défaut = première saveur
+      updateCartButtonsVariant(variantBtns[0]);
+
       variantBtns.forEach((btn) => {
         btn.addEventListener("click", function () {
           variantBtns.forEach((b) => {
             b.classList.remove("active");
-            const color = b.dataset.colorClass;
-            b.classList.remove(color);
+            if (b.dataset.colorClass) b.classList.remove(b.dataset.colorClass);
           });
+
           this.classList.add("active");
-          this.classList.add(this.dataset.colorClass);
-          updateCartButtonsColor(this.dataset.colorClass);
-          if (window.Telegram.WebApp.HapticFeedback)
+          if (this.dataset.colorClass)
+            this.classList.add(this.dataset.colorClass);
+
+          updateCartButtonsVariant(this);
+
+          if (window.Telegram.WebApp.HapticFeedback) {
             window.Telegram.WebApp.HapticFeedback.selectionChanged();
+          }
         });
       });
     }
@@ -1719,7 +2504,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 ${item.image ? `<img src="${item.image}" alt="${item.name}">` : ""}
                 
                 <div class="item-details">
-                    <div class="name">${item.name}</div>
+                    <div class="name" style="white-space: pre-line;">${item.name}</div>
                     <div class="gram" >${item.weight} - ${item.unitPrice.toFixed(2)}€</div>
                     <div class="price">${item.totalPrice.toFixed(2)}€</div>
                 </div>
@@ -2047,20 +2832,28 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Boucle sur les articles
     cart.forEach((item, index) => {
-      // On nettoie le nom (enlève les sauts de ligne techniques si variante)
-      // On met en majuscules pour faire comme sur ta capture
-      let cleanName = item.name.replace(/\n/g, " ").toUpperCase();
+      const product = getProductById(item.productId);
 
-      // Ligne 1 : Numéro + Nom du produit (en Gras *)
+      // On reprend le vrai nom du produit, sans la variante collée dedans
+      const cleanName = product
+        ? product.name.toUpperCase()
+        : item.name.replace(/\n/g, " ").toUpperCase();
+
+      // Ligne 1 : Numéro + Nom du produit
       message += `*${index + 1}. ${cleanName}*\n`;
 
-      // Ligne 2 : Quantité
+      // Ligne spéciale si une strain/saveur est sélectionnée
+      if (item.variant) {
+        message += `• Strain: ${item.variant.toUpperCase()}\n`;
+      }
+
+      // Quantité
       message += `• Quantité: ${item.quantity}x ${item.weight}\n`;
 
-      // Ligne 3 : Prix unitaire
+      // Prix unitaire
       message += `• Prix unitaire: ${item.unitPrice.toFixed(2)}€\n`;
 
-      // Ligne 4 : Total de la ligne
+      // Total de la ligne
       message += `• Total: ${item.totalPrice.toFixed(2)}€\n\n`;
     });
 
@@ -2334,15 +3127,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (target.closest(".add-to-cart-btn")) {
       const btn = target.closest(".add-to-cart-btn");
 
-      let selectedVariant = null;
+      // 👇 On lit la strain directement depuis le bouton cliqué
+      let selectedVariant = btn.dataset.variant || null;
 
-      // CAS 1 : Nouveau système (Boutons JARs)
-      const activeVariantBtn = document.querySelector(".variant-btn.active");
-      if (activeVariantBtn) {
-        selectedVariant = activeVariantBtn.dataset.name;
-      }
-      // CAS 2 : Ancien système (Select) - Fallback
-      else {
+      // Fallback ancien système select
+      if (!selectedVariant) {
         const variantSelect = document.getElementById("product-variant-select");
         if (variantSelect) {
           selectedVariant = variantSelect.value;
@@ -2409,7 +3198,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // Clic sur "Confirmer la commande" (VERSION WHATSAPP DIRECT)
     if (target.closest("#confirm-order-button")) {
       // 1. TON NUMÉRO WHATSAPP (Format international sans le +)
-      const myPhoneNumber = "33745907270";
+      const myPhoneNumber = "33759412821";
 
       // 2. On prépare le message
       let message = formatOrderMessage();
