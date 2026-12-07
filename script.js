@@ -326,10 +326,8 @@ document.addEventListener("DOMContentLoaded", function () {
   description:
     " ⚡️ DOUBLE STATIC — FLY FARM ✈️🧤\n\nUne sélection Double Static au profil aromatique intense, fruité et résineux. Double Static évoque un mélange de saveurs sucrées, acidulées et légèrement gassy, offrant une expérience premium pour les amateurs de résines marocaines. 🇲🇦✨\n\n👃 Profil aromatique :\n🍬 Notes sucrées et candy\n🍊 Agrumes frais et zestés\n🌿 Fond végétal et résineux\n❄️ Nuances glacées et mentholées\n🔥 Finition aromatique puissante\n\n👅 Signature aromatique :\nUn profil imaginé autour d’une ouverture sucrée et fruitée, avec des touches acidulées et un fond résineux qui apporte profondeur et caractère. ⚡️🍬\n\n🧤 Présentation :\n💎 Double Static Sift\n✈️ Collection Fly Farm\n🇲🇦 Origine indiquée : Maroc\n❄️ Identité fraîche et fruitée\n\n🏆 Le verdict :\nUne identité qui combine intensité aromatique, richesse fruitée et finition résineuse. Double Static est une sélection premium pour les connaisseurs à la recherche d’une expérience unique. ⚡️🧤🇲🇦",
   tarifs: [
-    { weight: '3G', price: 50.00 },
-    { weight: '10G', price: 140.00 },
-    { weight: '25G', price: 250.00 },
-    { weight: '50G', price: 450.00 },
+    { weight: '5G', price: 80.00 },
+    { weight: '10G', price: 150.00 },
   ]
 },  
    /*           {
